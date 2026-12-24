@@ -2,7 +2,6 @@ extends UI
 class_name TEXT_BOX
 @onready var label: RichTextLabel = $Panel/MarginContainer/Label
 @onready var end_label: RichTextLabel = $Panel/end_label
-@export var text_name_to_display:String
 @export var dialog_data: DialogData
 var speed:float = 30
 signal dialog_finished
@@ -16,16 +15,18 @@ var forced_end:bool
 
 @onready var character_portrait: CharacterPortrait = $Panel/CharacterPortrait
 
+var current_dialog_name:String
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	UI_SignalBus.dialog_signal.connect(on_dialog_signal)
 	setup()
-	play_dialog("example_1")
+	play_dialog("example_2")
 	pass # Replace with function body.
 
-##Connects buttens, Signals, and sets Opacity to 0
+##Connects buttens, Signals, and sets visible to false
 func setup():
-	modulate.a = 0
+	visible = false
 	buttons = [skip_button]
 	connect_buttons(0.2,1.1)
 	line_finished.connect(on_line_finished)
@@ -43,15 +44,24 @@ func select_text(id: String)->DialogEntry:
 
 signal character_switched
 ##Switches the Character portrait to the given character
-func switch_character(character:CharacterData):
-	character_portrait.hide_character()
-	await character_portrait.anim_finished
-	character_portrait.display_character(character)
+func switch_character(
+	prev_character:CharacterData,
+	new_character:CharacterData
+	)->CharacterData:
+	if(prev_character != new_character):
+		character_portrait.hide_character()
+		await character_portrait.anim_finished
+		character_portrait.display_character(new_character)
+		
 	character_switched.emit()
+	return new_character;
 
 ##Plays the corresponding Dialog based on a given DialogName
 func play_dialog(dialog_name:String,effect:String = "wave"):
+	current_dialog_name = dialog_name
+	UI_SignalBus.dialog_started.emit(current_dialog_name)
 	character_portrait.setup()
+	var current_character:CharacterData = null
 	forced_end = false
 	reset_text()
 	tween_visibility(self,true)
@@ -59,24 +69,35 @@ func play_dialog(dialog_name:String,effect:String = "wave"):
 	await vis_changed
 	if effect !="": set_effect(effect)
 	var dialog:DialogEntry = select_text(dialog_name)
-	for text_lines:DialogLine in dialog.Dialog:
-		switch_character(text_lines.speaker)
-		await character_switched
-		for line in text_lines.lines:
+	for text_action:DialogAction in dialog.Dialog:
+		if(text_action is DialogSignal):
+			text_action.emit()
+			continue
+		elif(text_action is DialogText):
+			current_character = await switch_character(
+				current_character,
+				text_action.speaker
+				)
 			if user_skiped():break
-			display_text(line,effect)
-			await line_finished
+			await play_text_lines(text_action,effect)
 			if user_skiped():break
-			if(line != text_lines.lines[-1]):
+			if text_action != dialog.Dialog[-1]:
 				await input_pressed
-			
-		if text_lines != dialog.Dialog[-1]:
-			pass
-			await input_pressed
 		
 	user_skiped()
 	dialog_ended = true
 	
+
+
+func play_text_lines(text_lines:DialogText,effect:String):
+	for line in text_lines.lines:
+		if user_skiped():break
+		display_text(line,effect)
+		await line_finished
+		if user_skiped():break
+		if(line != text_lines.lines[-1]):
+			await input_pressed
+
 
 func get_reveal_dur(message:String)->float:
 	return message.length()/speed
@@ -90,9 +111,11 @@ func user_skiped()->bool:
 
 var line_tween:Tween
 func display_text(message:String,effect:String = ""):
+	line_tween = null
 	if !line_tween or !line_tween.is_valid():line_tween = create_tween()
 	line_tween.set_speed_scale(1)
-	tween_visibility(end_label,false)
+	if(end_label.visible):
+		tween_visibility(end_label,false)
 	label.visible_ratio = 0
 	label.text = effect_start + message + effect_end
 	var dur: = get_reveal_dur(message)
@@ -134,13 +157,17 @@ func _input(event):
 
 var ending_dialog:bool = false
 func on_dialog_end():
+	#print("end dialog call")
 	if(ending_dialog):return
+	#print("ending dialog")
 	ending_dialog = true
 	tween_visibility(self,false)
 	dialog_finished.emit()
 	#line_tween.stop()
 	await self.vis_changed
 	ending_dialog = false
+	reset_text()
+	UI_SignalBus.dialog_ended.emit(current_dialog_name)
 
 func _on_skip_button_pressed() -> void:
 	if dialog_ended and modulate.a != 0:
@@ -151,3 +178,12 @@ func _on_skip_button_pressed() -> void:
 	input_pressed.emit()
 
 	pass # Replace with function body.
+
+
+
+func on_dialog_signal(arg:String):
+	if(arg == "signal_example"):
+		print("signal 1")
+	if(arg == "signal_example2"):
+		print("signal 2")
+	

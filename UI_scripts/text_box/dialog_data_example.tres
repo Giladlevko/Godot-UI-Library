@@ -1,49 +1,103 @@
-[gd_resource type="Resource" script_class="DialogData" load_steps=12 format=3 uid="uid://dhn5rikla81w0"]
+[gd_resource type="Resource" script_class="DialogData" format=3 uid="uid://dhn5rikla81w0"]
 
 [ext_resource type="Script" uid="uid://bhqovwl8pw33d" path="res://UI_scripts/text_box/dialog_entry.gd" id="1_wshnu"]
 [ext_resource type="Script" uid="uid://by7pr2lmkc3eq" path="res://UI_scripts/text_box/dialog_data.gd" id="2_44i2i"]
-[ext_resource type="Script" uid="uid://bxrvun5bs65ck" path="res://UI_scripts/text_box/dialog_line.gd" id="2_ll1qk"]
+[ext_resource type="Script" uid="uid://bxrvun5bs65ck" path="res://UI_scripts/text_box/dialog_text.gd" id="2_jtagx"]
 [ext_resource type="Resource" uid="uid://dyifvc0eojljr" path="res://UI_scripts/text_box/characters/character_example.tres" id="3_ll1qk"]
 [ext_resource type="Resource" uid="uid://c0r4ebldeb8r" path="res://UI_scripts/text_box/characters/character_example2.tres" id="4_jtagx"]
+[ext_resource type="Script" uid="uid://c4xf1inrkl6y0" path="res://UI_scripts/text_box/dialog_action.gd" id="5_ydsg3"]
+[ext_resource type="Script" uid="uid://cl4cl6i7abaeg" path="res://UI_scripts/text_box/DialogSignal.gd" id="6_5lh8w"]
 
 [sub_resource type="Resource" id="Resource_jtagx"]
-script = ExtResource("2_ll1qk")
+script = ExtResource("2_jtagx")
 speaker = ExtResource("3_ll1qk")
 lines = Array[String](["Hello! I am the Creator!", "I hope this text box will serve you well!"])
 metadata/_custom_type_script = "uid://bxrvun5bs65ck"
 
 [sub_resource type="Resource" id="Resource_44i2i"]
-script = ExtResource("2_ll1qk")
+script = ExtResource("2_jtagx")
 speaker = ExtResource("4_jtagx")
 lines = Array[String](["Hello!  I am the cave Gremlin!", "I Helped in the making of this...", "What is it again?"])
 metadata/_custom_type_script = "uid://bxrvun5bs65ck"
 
 [sub_resource type="Resource" id="Resource_ll1qk"]
-script = ExtResource("2_ll1qk")
+script = ExtResource("2_jtagx")
 speaker = ExtResource("3_ll1qk")
 lines = Array[String](["Text box... for the last time it is a...", "TEXT BOX!!!"])
 metadata/_custom_type_script = "uid://bxrvun5bs65ck"
 
 [sub_resource type="Resource" id="Resource_5lh8w"]
-script = ExtResource("2_ll1qk")
+script = ExtResource("2_jtagx")
 speaker = ExtResource("4_jtagx")
 lines = Array[String](["Right right I knew that...", "I helped in the making of this thing!"])
 metadata/_custom_type_script = "uid://bxrvun5bs65ck"
 
 [sub_resource type="Resource" id="Resource_anqsn"]
-script = ExtResource("2_ll1qk")
+script = ExtResource("2_jtagx")
 speaker = ExtResource("3_ll1qk")
-lines = Array[String](["Unbelievable..."])
+lines = Array[String](["Unbelievable"])
 metadata/_custom_type_script = "uid://bxrvun5bs65ck"
 
 [sub_resource type="Resource" id="Resource_ydsg3"]
 script = ExtResource("1_wshnu")
-Dialog = Array[ExtResource("2_ll1qk")]([SubResource("Resource_jtagx"), SubResource("Resource_44i2i"), SubResource("Resource_ll1qk"), SubResource("Resource_5lh8w"), SubResource("Resource_anqsn")])
+Dialog = Array[ExtResource("2_jtagx")]([SubResource("Resource_jtagx"), SubResource("Resource_44i2i"), SubResource("Resource_ll1qk"), SubResource("Resource_5lh8w"), SubResource("Resource_anqsn")])
+metadata/_custom_type_script = "uid://bhqovwl8pw33d"
+
+[sub_resource type="Resource" id="Resource_qkd7e"]
+script = ExtResource("2_jtagx")
+speaker = ExtResource("3_ll1qk")
+lines = Array[String](["Hello, I am the creator!", "I hope this text box will serve you well!"])
+metadata/_custom_type_script = "uid://bxrvun5bs65ck"
+
+[sub_resource type="Resource" id="Resource_5koki"]
+script = ExtResource("2_jtagx")
+speaker = ExtResource("4_jtagx")
+lines = Array[String](["Hello!  I am the cave Gremlin!", "I Helped in the making of this...", "What is it again?"])
+metadata/_custom_type_script = "uid://bxrvun5bs65ck"
+
+[sub_resource type="Resource" id="Resource_rq6cb"]
+script = ExtResource("6_5lh8w")
+signal_argument = "signal_example"
+metadata/_custom_type_script = "uid://cl4cl6i7abaeg"
+
+[sub_resource type="Resource" id="Resource_8ulj3"]
+script = ExtResource("2_jtagx")
+speaker = ExtResource("3_ll1qk")
+lines = Array[String](["Text box... for the last time it is a...", "TEXT BOX!!!"])
+metadata/_custom_type_script = "uid://bxrvun5bs65ck"
+
+[sub_resource type="Resource" id="Resource_de5cs"]
+script = ExtResource("2_jtagx")
+speaker = ExtResource("4_jtagx")
+lines = Array[String](["Right right I knew that...", "I helped in the making of this thing!"])
+metadata/_custom_type_script = "uid://bxrvun5bs65ck"
+
+[sub_resource type="Resource" id="Resource_3n6j1"]
+script = ExtResource("2_jtagx")
+speaker = ExtResource("3_ll1qk")
+lines = Array[String](["Unbelievable"])
+metadata/_custom_type_script = "uid://bxrvun5bs65ck"
+
+[sub_resource type="Resource" id="Resource_up5xr"]
+script = ExtResource("6_5lh8w")
+signal_argument = "signal_example2"
+metadata/_custom_type_script = "uid://cl4cl6i7abaeg"
+
+[sub_resource type="Resource" id="Resource_p7h61"]
+script = ExtResource("2_jtagx")
+speaker = ExtResource("3_ll1qk")
+lines = Array[String](["Just... unbelievable..."])
+metadata/_custom_type_script = "uid://bxrvun5bs65ck"
+
+[sub_resource type="Resource" id="Resource_rpdxh"]
+script = ExtResource("1_wshnu")
+Dialog = Array[ExtResource("5_ydsg3")]([SubResource("Resource_qkd7e"), SubResource("Resource_5koki"), SubResource("Resource_rq6cb"), SubResource("Resource_8ulj3"), SubResource("Resource_de5cs"), SubResource("Resource_3n6j1"), SubResource("Resource_up5xr"), SubResource("Resource_p7h61")])
 metadata/_custom_type_script = "uid://bhqovwl8pw33d"
 
 [resource]
 script = ExtResource("2_44i2i")
 entries = Dictionary[String, ExtResource("1_wshnu")]({
-"example_1": SubResource("Resource_ydsg3")
+"example_1": SubResource("Resource_ydsg3"),
+"example_2": SubResource("Resource_rpdxh")
 })
 metadata/_custom_type_script = "uid://by7pr2lmkc3eq"

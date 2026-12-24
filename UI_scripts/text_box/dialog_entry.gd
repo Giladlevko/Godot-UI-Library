@@ -1,5 +1,5 @@
 extends Resource
-##An Array of Dialog lines
+##An Array of [DialogAction]
 class_name DialogEntry
 
-@export var Dialog:Array[DialogLine]
+@export var Dialog:Array[DialogAction]
